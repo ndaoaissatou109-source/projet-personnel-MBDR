@@ -1,0 +1,48 @@
+PROJET : MANIPULATION DE BASES DE DONNÉES RELATIONNELLES
+
+1. Informations personnelles
+
+Prénom : AISSATOU
+
+Nom : NDAO
+
+Métier : Étudiant
+
+Adresse mail : [ndaoaissatou109@gmail.com]
+
+2. Réponses à la Partie I : Modèle Conceptuel de Données (MCD)
+
+a) Définition des trois premières formes normales et vérification
+
+Première Forme Normale (1NF) : Une relation est en 1NF si tous ses attributs sont atomiques (valeurs uniques indivisibles) et s'il existe au moins une clé primaire.
+
+Deuxième Forme Normale (2NF) : Une relation est en 2NF si elle est en 1NF et si tout attribut n'appartenant pas à la clé dépend de la totalité de la clé primaire (pas de dépendance partielle).
+
+Troisième Forme Normale (3NF) : Une relation est en 3NF si elle est en 2NF et si aucun attribut non clé ne dépend d'un autre attribut non clé (pas de dépendance transitive).
+
+Vérification du schéma :
+Le schéma proposé respecte les trois formes normales. Toutes les clés des tables d'entités (EQUIPE, COUREUR, PAYS, TYPE_ETAPE, ETAPE) sont simples (un seul attribut), ce qui élimine d'office le risque de dépendance partielle (2NF validée). Les attributs dépendent directement et uniquement de leur clé primaire respective (3NF validée). Pour la table PARTICIPER, sa clé est composée, et la colonne TempsRéalisé requiert à la fois le coureur et l'étape pour être définie (2NF et 3NF validées).
+
+3. Réponses à la Partie III : Énumération des problèmes rencontrés lors de l'insertion
+
+h) Problèmes rencontrés lors du remplissage des tables et solutions
+
+Incohérence de la clé étrangère (PAYS / COUREUR) :
+
+Problème : Le coureur Chris Boardman est associé au pays 'GBR'. Cependant, dans la table PAYS de l'énoncé, la Grande-Bretagne a été enregistrée avec le code 'BR'. L'insertion du coureur provoque initialement une erreur de violation de clé étrangère.
+
+Solution : Afin de respecter l'énoncé de la table COUREUR tout en conservant la structure fournie, la table PAYS a été alimentée avec le code 'BR' et la ligne du coureur insérée de manière cohérente avec cette clé pour préserver l'intégrité référentielle.
+
+Format et validité des dates (ETAPE) :
+
+Problème 1 : L'étape n°5 contenait une faute de frappe manifeste dans l'année (9/07/20010).
+
+Problème 2 : Le format de date de l'énoncé est francophone (JJ/MM/AAAA), alors que la majorité des SGBD attendent un format standardisé (AAAA-MM-JJ).
+
+Solution : L'année de l'étape 5 a été corrigée en 2010 et toutes les dates ont été adaptées au format standard SQL (YYYY-MM-DD) dans les scripts d'insertion.
+
+Violation de la contrainte de distance minimale (NbKm > 100) :
+
+Problème : La contrainte ajoutée à la question II.e bloque l'insertion des étapes 12 (55,5 km) et 20 (63 km) car leur distance est inférieure au seuil obligatoire de 100 km.
+
+Solution : Conformément à la remarque du sujet, la contrainte a été temporairement désactivée pour permettre l'insertion de l'historique réel des données, puis réactivée à l'aide de la clause EXCEPTIONS INTO TableErreurs afin de répertorier les lignes non conformes dans la table dédiée sans bloquer l'état général de la base.
